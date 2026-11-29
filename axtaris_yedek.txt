@@ -1,0 +1,42 @@
+use rusqlite::Connection;
+use clap::Parser;
+
+#[derive(Parser)]
+struct Arqumentler{
+    ad: String,
+}
+fn main() {
+    let arq = Arqumentler::parse();
+    let umumi = format!("%{}%", arq.ad);
+
+    let baza = match Connection::open("mehsullar.db") {
+        Ok(b) => b,
+        Err(e) => {
+            println!("Baza xetasi: {e}");
+            return;
+        }
+    };
+    let mut sorgu = match baza.prepare("SELECT ad, qiymet FROM mehsullar WHERE ad LIKE ?1") {
+        Ok(s) => s,
+        Err(e) => {
+            println!("SQL xetasi: {e}");
+            return;
+        }
+    };
+    let neticeler = sorgu.query_map((&umumi ,), |setir| {
+        let ad: String = setir.get(0)?;
+        let qiymet: f64 = setir.get(1)?;
+        Ok((ad, qiymet))
+    });
+    match neticeler {
+        Ok(sutunlar) =>{
+            for sutun in sutunlar {
+                match sutun {
+                    Ok((ad, qiymet)) => println!("{} - {} AZN",ad, qiymet),
+                    Err(e) => println!("Setir xetasi: {e}"),
+                }
+            }
+        }
+        Err(e) => println!("SQL xetasi: {e}"),
+    }
+}

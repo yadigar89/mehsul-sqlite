@@ -1,0 +1,27 @@
+use rusqlite::Connection;
+use clap::Parser;
+
+
+#[derive(Parser)]
+struct Arqumentler{
+    ad: String,
+    qiymet: f64,
+}
+fn main() {
+    let arq = Arqumentler::parse();
+
+    let baza = match Connection::open("mehsullar.db") {
+        Ok(b) => b,
+        Err(e) => {
+            println!("Baza xetasi: {e}");
+            return;
+        }
+    };
+    let netice = baza.execute("UPDATE mehsullar SET qiymet = ?1 WHERE ad = ?2", (arq.qiymet, &arq.ad));
+
+    match netice {
+        Ok(0) => println!("{} adli mehsul tapilmadi",arq.ad),
+        Ok(say) => println!("Qiymet deyisdi: {} setir.", say),
+        Err(e) => println!("SQL xetasi: {e}"),
+    }
+}
