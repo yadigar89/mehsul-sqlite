@@ -2,6 +2,8 @@
 name = "sqlite_ogren"
 version = "0.1.0"
 edition = "2024"
+description = "A product list command line tool built with Rust, clap and SQLite"
+license = "MIT"
 
 [dependencies]
 rusqlite = { version = "0.32", features = ["bundled"]}
