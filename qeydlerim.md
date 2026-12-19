@@ -28,3 +28,11 @@ WHERE ad LIKE '%söz%' -> sözün bir hissəsi ilə axtar.
 DELETE FROM cədvəl WHERE ... -> sil (WHERE unutma!)
 UPDATE cədvəl SET sütun = ?1 WHERE ... -> dəyiş (WHERE unutma!)
 Subcommand + SQLite: hər əmr üçün enum variantı, match-də SQL
+
+| Layihə | README (ingiliscə) | LICENSE | Test | CI nişanı | About təsviri |
+|---|---|---|---|---|---|
+| mehsul-axum | + | + | + | + | + |
+| mehsul-sqlite | + | + | - | - | - |
+| mehsul-cli | + | - | - | - | + |
+| kitab_siyahisi | + | - | - | - | - |
+| telebe-proqrami | + | - | - | - | - |

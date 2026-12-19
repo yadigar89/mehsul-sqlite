@@ -28,6 +28,9 @@ enum Emr{
         qiymet: f64,
     },
 }
+fn setir_yaz(ad: &str, qiymet: f64) ->String {
+    format!("{} - {} AZN", ad, qiymet)
+}
 fn main() {
     let arq = Arqumentler::parse();
 
@@ -77,7 +80,7 @@ fn main() {
                 Ok(siralar) => {
                     for sira in siralar {
                         match sira {
-                            Ok((ad, qiymet)) => println!("{} - {} AZN", ad, qiymet),
+                            Ok((ad, qiymet)) => println!("{}", setir_yaz(&ad, qiymet)),
                             Err(e) => println!("Setir xetasi: {e}"),
                         }
                     }
@@ -105,5 +108,14 @@ fn main() {
                 Err(e) => println!("SQL xetasi: {e}"),
             }
         }
+    }
+}
+#[cfg(test)]
+mod testler {
+    use super::*;
+
+    #[test]
+    fn setir_duzgun_yazilir() {
+        assert_eq!(setir_yaz("Alma", 1.5), "Alma - 1.5 AZN");
     }
 }
