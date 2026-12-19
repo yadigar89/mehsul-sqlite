@@ -2,6 +2,8 @@
 
 A product list command line tool written in Rust with clap and SQLite.
 
+[![Rust](https://github.com/yadigar89/mehsul-sqlite/actions/workflows/rust.yml/badge.svg)](https://github.com/yadigar89/mehsul-sqlite/actions)
+
 ## Commands
 
 - `elave` : adds a product
